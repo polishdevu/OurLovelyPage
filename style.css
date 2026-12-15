@@ -821,6 +821,7 @@ input[type="text"]:focus, input[type="password"]:focus {
     z-index: 120;
     width: min(92vw, 540px);
     max-height: 90dvh;
+    overflow: hidden;
     display: flex;
     flex-direction: column;
     gap: 12px;
@@ -854,24 +855,30 @@ input[type="text"]:focus, input[type="password"]:focus {
     color: var(--bow);
 }
 .lightbox-media {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0;
     width: 100%;
-    max-height: 64dvh;
     border-radius: var(--r-md);
     background: var(--pink-50);
     border: 2px solid var(--line);
     overflow: hidden;
-    display: grid;
-    place-items: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 .lightbox-media img {
     max-width: 100%;
-    max-height: 64dvh;
+    max-height: min(62dvh, calc(90dvh - 170px));
+    min-width: 0;
+    min-height: 0;
     width: auto;
     height: auto;
     object-fit: contain;
     display: block;
 }
 .lightbox-footer {
+    flex: 0 0 auto;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -965,6 +972,7 @@ input[type="text"]:focus, input[type="password"]:focus {
     .add-row .btn-primary { width: 100%; } .segmented { display: grid; width: 100%; border-radius: var(--r-md); }
     .segmented label > span { width: 100%; justify-content: center; border-radius: var(--r-sm); }
     .cosplay-thumb { width: 52px; height: 52px; border-radius: 12px; }
+    .lightbox-media img { max-height: min(55dvh, calc(90dvh - 215px)); }
     .lightbox-footer { flex-direction: column; align-items: stretch; }
     .lightbox-actions { width: 100%; }
     .lightbox-btn { flex: 1; justify-content: center; }

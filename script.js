@@ -394,6 +394,7 @@ function ustawWybraneZdjecie(file) {
     cosplayUploadClear.hidden = false;
     cosplayUploadTitle.textContent = file.name || "Wybrane zdjęcie";
     cosplayUploadHint.textContent = `${formatujRozmiar(file.size)} • kliknij, żeby zmienić`;
+    cosplayUploadHint.hidden = false;
 }
 
 function wyczyscWybraneZdjecie() {
@@ -407,8 +408,9 @@ function wyczyscWybraneZdjecie() {
     cosplayUploadPrev.hidden = true;
     cosplayUploadIco.hidden = false;
     cosplayUploadClear.hidden = true;
-    cosplayUploadTitle.textContent = "Dodaj zdjęcie postaci";
-    cosplayUploadHint.textContent = "Opcjonalnie • kliknij lub upuść obrazek";
+    cosplayUploadTitle.textContent = "Dodaj fotku uwu";
+    cosplayUploadHint.textContent = "";
+    cosplayUploadHint.hidden = true;
 }
 
 function wybierzZdjecieDlaWpisu(w, thumbBtn = null) {
