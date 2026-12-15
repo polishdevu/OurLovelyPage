@@ -423,6 +423,100 @@ input[type="text"]:focus, input[type="password"]:focus {
 .segmented input:checked + span { background: var(--grad-pink); color: var(--white); }
 .segmented input:focus-visible + span { outline: 3px solid var(--pink-400); outline-offset: 1px; }
 
+.cosplay-upload {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+    animation: slideDown .25s var(--ease);
+}
+.cosplay-upload-btn {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 12px;
+    background: var(--pink-50);
+    border: 2px dashed var(--pink-300);
+    border-radius: var(--r-md);
+    cursor: pointer;
+    text-align: left;
+    transition: background .15s, border-color .15s, transform .15s;
+}
+.cosplay-upload-btn:hover,
+.cosplay-upload.is-dragover .cosplay-upload-btn {
+    background: var(--white);
+    border-color: var(--pink-400);
+}
+.cosplay-upload-preview {
+    width: 48px;
+    height: 48px;
+    flex: none;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 2px solid var(--pink-200);
+    background: var(--white);
+}
+.cosplay-upload-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+    display: block;
+}
+.cosplay-upload-ico {
+    width: 44px;
+    height: 44px;
+    flex: none;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: #ffe4e9;
+    color: var(--bow);
+}
+.cosplay-upload-ico .ico { width: 20px; height: 20px; }
+.cosplay-upload-text {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+#cosplayUploadTitle {
+    font-size: .9rem;
+    font-weight: 700;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+#cosplayUploadHint {
+    font-size: .78rem;
+    color: var(--ink-soft);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.cosplay-upload-clear {
+    width: 40px;
+    height: 40px;
+    flex: none;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    border: 2px solid var(--line);
+    background: var(--white);
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: background .15s, color .15s, border-color .15s;
+}
+.cosplay-upload-clear:hover {
+    background: #fff0f3;
+    border-color: #ffcdd8;
+    color: var(--bow);
+}
+
 .add-row {
     display: flex;
     gap: 10px;
@@ -551,6 +645,81 @@ input[type="text"]:focus, input[type="password"]:focus {
 }
 .item-ico .ico { width: 17px; height: 17px; }
 
+.cosplay-thumb {
+    position: relative;
+    flex: none;
+    width: 60px;
+    height: 60px;
+    padding: 0;
+    border-radius: 14px;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    background: var(--white);
+    border: 2px solid var(--pink-200);
+    box-shadow: var(--shadow-sm);
+    transition: transform .18s var(--bounce), border-color .15s, background .15s, opacity .15s;
+}
+.cosplay-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+    display: block;
+}
+.cosplay-thumb:hover {
+    transform: scale(1.05);
+    border-color: var(--pink-400);
+}
+.cosplay-thumb.is-empty {
+    background: var(--kat-bg);
+    border: 2px dashed var(--pink-300);
+    box-shadow: none;
+    color: var(--kat);
+}
+.cosplay-thumb.is-empty:hover {
+    background: var(--white);
+    border-color: var(--pink-400);
+    transform: translateY(-1px);
+}
+.cosplay-thumb-empty-ico {
+    width: 22px;
+    height: 22px;
+}
+.cosplay-thumb-plus {
+    position: absolute;
+    right: 4px;
+    bottom: 4px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--white);
+    border: 1.5px solid var(--pink-300);
+    color: var(--pink-600);
+    display: grid;
+    place-items: center;
+}
+.cosplay-thumb-plus .ico {
+    width: 11px;
+    height: 11px;
+    stroke-width: 2.8;
+}
+.cosplay-thumb.is-uploading {
+    pointer-events: none;
+    opacity: .72;
+}
+.cosplay-thumb.is-uploading::after {
+    content: '';
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 3px solid rgba(255,255,255,.8);
+    border-top-color: var(--pink-500);
+    animation: spin .7s linear infinite;
+}
+
 .item-body {
     flex: 1;
     min-width: 0;
@@ -629,6 +798,135 @@ input[type="text"]:focus, input[type="password"]:focus {
     from { opacity: 0; transform: translateY(-4px); }
     to   { opacity: 1; transform: translateY(0); }
 }
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+#lightboxOverlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(90, 42, 68, .55);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 110;
+}
+#lightboxOverlay.visible { display: block; }
+
+#lightbox {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 120;
+    width: min(92vw, 540px);
+    max-height: 90dvh;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 14px;
+    background: var(--white);
+    border: 3px solid var(--pink-200);
+    border-radius: var(--r-lg);
+    box-shadow: 0 12px 0 var(--pink-200), 0 30px 80px rgba(90, 42, 68, .35);
+    animation: popIn .28s var(--bounce) both;
+}
+.lightbox-close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 2;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 2px solid var(--line);
+    background: rgba(255, 255, 255, .94);
+    color: var(--ink);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    transition: background .15s, color .15s, border-color .15s;
+}
+.lightbox-close:hover {
+    background: var(--pink-100);
+    border-color: var(--pink-300);
+    color: var(--bow);
+}
+.lightbox-media {
+    width: 100%;
+    max-height: 64dvh;
+    border-radius: var(--r-md);
+    background: var(--pink-50);
+    border: 2px solid var(--line);
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+}
+.lightbox-media img {
+    max-width: 100%;
+    max-height: 64dvh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+}
+.lightbox-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 0 2px;
+}
+.lightbox-info {
+    min-width: 0;
+    flex: 1;
+}
+.lightbox-title {
+    font-family: var(--font-head);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--ink);
+    overflow-wrap: anywhere;
+}
+.lightbox-meta {
+    font-size: .82rem;
+    color: var(--ink-soft);
+}
+.lightbox-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+.lightbox-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 38px;
+    padding: 7px 14px;
+    border-radius: var(--r-pill);
+    border: 2px solid var(--line);
+    background: var(--pink-50);
+    color: var(--ink);
+    font-size: .85rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .15s, border-color .15s, color .15s;
+}
+.lightbox-btn:hover {
+    background: var(--white);
+    border-color: var(--pink-300);
+}
+.lightbox-btn:disabled {
+    opacity: .6;
+    cursor: progress;
+}
+.lightbox-btn-danger:hover {
+    background: #fff0f3;
+    border-color: #ffcdd8;
+    color: var(--bow);
+}
 
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
@@ -666,6 +964,10 @@ input[type="text"]:focus, input[type="password"]:focus {
     .add-row { flex-direction: column; }
     .add-row .btn-primary { width: 100%; } .segmented { display: grid; width: 100%; border-radius: var(--r-md); }
     .segmented label > span { width: 100%; justify-content: center; border-radius: var(--r-sm); }
+    .cosplay-thumb { width: 52px; height: 52px; border-radius: 12px; }
+    .lightbox-footer { flex-direction: column; align-items: stretch; }
+    .lightbox-actions { width: 100%; }
+    .lightbox-btn { flex: 1; justify-content: center; }
 }
 
 @media (max-width: 340px) {
